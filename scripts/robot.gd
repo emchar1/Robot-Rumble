@@ -17,7 +17,7 @@ var lvl: int:
 # FUNCTIONS
 
 func print_stats() -> void:
-	print(robot_name + " LV", lvl)
+	print(robot_name, " LV", lvl)
 	
 	head.print_stats()
 	torso.print_stats()

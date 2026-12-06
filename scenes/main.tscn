@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bggddulquqcgl" path="res://scripts/body_part.gd" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://djskmoihemoc" path="res://scripts/stat.gd" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://bfs3ohwwo20um" path="res://scripts/ability.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://lxslm0jcouak" path="res://scripts/battle_sim.gd" id="6_tefeu"]
 
 [sub_resource type="Resource" id="Resource_sugp2"]
 script = ExtResource("4_jyhfs")
@@ -117,3 +118,6 @@ head = SubResource("Resource_choun")
 torso = SubResource("Resource_ya4ey")
 arms = SubResource("Resource_eb6dy")
 legs = SubResource("Resource_trceg")
+
+[node name="BattleSim" type="Node" parent="." unique_id=471071224]
+script = ExtResource("6_tefeu")

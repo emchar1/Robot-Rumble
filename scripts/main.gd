@@ -4,19 +4,13 @@ extends Node3D
 
 @onready var player = $PlayerRobot
 @onready var enemy = $EnemyRobot
-
-var rng: RandomNumberGenerator
-var seed_num: int
+@onready var battle_sim = $BattleSim
 
 
 # FUNCTIONS
 
 func _ready() -> void:
-	seed_num = randi()
-	
-	rng = RandomNumberGenerator.new()
-	rng.seed = seed_num
-	
+	print()
 	player.print_stats()
 	print()
 	enemy.print_stats()

@@ -10,7 +10,7 @@ enum Type {
 	# Special
 	CHEST_CANNON, MISSLE_BARRAGE,
 	
-	# Defensive
+	# Support
 	HEALTH_PACK, REBOOT
 }
 
