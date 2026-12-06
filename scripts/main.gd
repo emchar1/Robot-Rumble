@@ -14,3 +14,7 @@ func _ready() -> void:
 	player.print_stats()
 	print()
 	enemy.print_stats()
+
+
+func _process(delta: float) -> void:
+	battle_sim.simulate_turn(player, enemy)

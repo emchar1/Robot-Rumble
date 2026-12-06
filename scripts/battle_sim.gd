@@ -18,5 +18,11 @@ func _ready() -> void:
 		print("   ", rng.randf(), ", ", rng.randi())
 
 
-func _process(delta: float) -> void:
+func simulate_battle(bot_a: Robot, bot_b: Robot) -> void:
 	pass
+
+
+func simulate_turn(bot_a: Robot, bot_b: Robot) -> void:
+	#print("== TURN ==")
+	bot_a.update_cooldowns()
+	bot_b.update_cooldowns()

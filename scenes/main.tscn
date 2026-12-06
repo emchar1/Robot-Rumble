@@ -3,33 +3,21 @@
 [ext_resource type="Script" uid="uid://bvhhcc13bi01g" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://dn00rslhc67ct" path="res://scenes/robot.tscn" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://bggddulquqcgl" path="res://scripts/body_part.gd" id="3_sugp2"]
-[ext_resource type="Script" uid="uid://djskmoihemoc" path="res://scripts/stat.gd" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://bfs3ohwwo20um" path="res://scripts/ability.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://lxslm0jcouak" path="res://scripts/battle_sim.gd" id="6_tefeu"]
 
-[sub_resource type="Resource" id="Resource_sugp2"]
-script = ExtResource("4_jyhfs")
-metadata/_custom_type_script = "uid://djskmoihemoc"
-
 [sub_resource type="Resource" id="Resource_0wfyh"]
 script = ExtResource("3_sugp2")
-stats = SubResource("Resource_sugp2")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
 
 [sub_resource type="Resource" id="Resource_tefeu"]
 script = ExtResource("5_tbgi4")
 type = 1
-cooldown_max = 3
 metadata/_custom_type_script = "uid://bfs3ohwwo20um"
-
-[sub_resource type="Resource" id="Resource_tbgi4"]
-script = ExtResource("4_jyhfs")
-metadata/_custom_type_script = "uid://djskmoihemoc"
 
 [sub_resource type="Resource" id="Resource_jyhfs"]
 script = ExtResource("3_sugp2")
 type = 1
-stats = SubResource("Resource_tbgi4")
 ability1 = SubResource("Resource_tefeu")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
 
@@ -37,69 +25,40 @@ metadata/_custom_type_script = "uid://bggddulquqcgl"
 script = ExtResource("5_tbgi4")
 metadata/_custom_type_script = "uid://bfs3ohwwo20um"
 
-[sub_resource type="Resource" id="Resource_o6xl0"]
-script = ExtResource("4_jyhfs")
-metadata/_custom_type_script = "uid://djskmoihemoc"
-
 [sub_resource type="Resource" id="Resource_0ld40"]
 script = ExtResource("3_sugp2")
 type = 2
-stats = SubResource("Resource_o6xl0")
 ability1 = SubResource("Resource_dp3eg")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
-
-[sub_resource type="Resource" id="Resource_85g3d"]
-script = ExtResource("4_jyhfs")
-metadata/_custom_type_script = "uid://djskmoihemoc"
 
 [sub_resource type="Resource" id="Resource_tipki"]
 script = ExtResource("3_sugp2")
 type = 3
-stats = SubResource("Resource_85g3d")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
-
-[sub_resource type="Resource" id="Resource_muem4"]
-script = ExtResource("4_jyhfs")
-metadata/_custom_type_script = "uid://djskmoihemoc"
 
 [sub_resource type="Resource" id="Resource_choun"]
 script = ExtResource("3_sugp2")
-stats = SubResource("Resource_muem4")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
-
-[sub_resource type="Resource" id="Resource_jbj1t"]
-script = ExtResource("4_jyhfs")
-metadata/_custom_type_script = "uid://djskmoihemoc"
 
 [sub_resource type="Resource" id="Resource_ya4ey"]
 script = ExtResource("3_sugp2")
 type = 1
-stats = SubResource("Resource_jbj1t")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
 
 [sub_resource type="Resource" id="Resource_gqmmt"]
 script = ExtResource("5_tbgi4")
+type = 4
 metadata/_custom_type_script = "uid://bfs3ohwwo20um"
-
-[sub_resource type="Resource" id="Resource_jkv2x"]
-script = ExtResource("4_jyhfs")
-metadata/_custom_type_script = "uid://djskmoihemoc"
 
 [sub_resource type="Resource" id="Resource_eb6dy"]
 script = ExtResource("3_sugp2")
 type = 2
-stats = SubResource("Resource_jkv2x")
 ability1 = SubResource("Resource_gqmmt")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
-
-[sub_resource type="Resource" id="Resource_a8y0u"]
-script = ExtResource("4_jyhfs")
-metadata/_custom_type_script = "uid://djskmoihemoc"
 
 [sub_resource type="Resource" id="Resource_trceg"]
 script = ExtResource("3_sugp2")
 type = 3
-stats = SubResource("Resource_a8y0u")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
 
 [node name="Main" type="Node3D" unique_id=1008735648]

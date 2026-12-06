@@ -3,28 +3,37 @@ class_name BodyPart
 
 # PROPERTIES
 
-enum Type { 
+enum Type {
 	HEAD, TORSO, ARMS, LEGS
 }
+
+enum Status {
+	NORMAL, CRITICAL, DEAD
+}
+
+signal hp_did_update(current_hp: float)
+signal status_did_change(current_status: Status)
 
 const NEXT_LEVEL = 10
 
 @export var type: Type
-@export var stats: Stat
 @export var ability1: Ability
 @export var ability2: Ability
 @export var ability3: Ability
 
+var status: Status = Status.NORMAL
+var stats: Stat = Stat.new()
 var hp: float = 100.0
+
 var lvl: int:
 	get:
-		return get_lvl(stats.pwr) + get_lvl(stats.def) + get_lvl(stats.spd)
+		return _get_lvl(stats.pwr) + _get_lvl(stats.def) + _get_lvl(stats.spd)
 
 
 # FUNCTIONS
 
-func get_lvl(stat: int) -> int:
-	return floori(float(stat) / float(NEXT_LEVEL))
+func setup(pwr: int, def: int, spd: int) -> void:
+	stats = Stat.new(pwr, def, spd)
 
 
 func update_ability_cooldowns() -> void:
@@ -36,6 +45,13 @@ func update_ability_cooldowns() -> void:
 	
 	if ability3 != null:
 		ability3.increment_cooldown()
+
+
+func update_hp(value: float) -> void:
+	hp = max(min(100.0, hp + value), 0.0)
+	
+	hp_did_update.emit(hp)
+	_update_status()
 
 
 func print_stats() -> void:
@@ -57,3 +73,24 @@ func print_stats() -> void:
 	header += ", " + str(stats.spd)
 	
 	print(header)
+
+
+# HELPER FUNCTIONS
+
+func _get_lvl(stat: int) -> int:
+	return floori(float(stat) / float(NEXT_LEVEL))
+
+
+func _update_status() -> void:
+	var new_status: Status
+	
+	if hp <= 0:
+		new_status = Status.DEAD
+	elif hp < 25:
+		new_status = Status.CRITICAL
+	else:
+		new_status = Status.NORMAL
+	
+	if status != new_status:
+		status = new_status
+		status_did_change.emit(new_status)

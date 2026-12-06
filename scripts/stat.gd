@@ -3,6 +3,14 @@ class_name Stat
 
 # PROPERTIES
 
-@export var pwr: int = 1
-@export var def: int = 1
-@export var spd: int = 1
+var pwr: int
+var def: int
+var spd: int
+
+
+# FUNCTIONS
+
+func _init(_pwr: int = 1, _def: int = 1, _spd: int = 1) -> void:
+	pwr = _pwr
+	def = _def
+	spd = _spd
