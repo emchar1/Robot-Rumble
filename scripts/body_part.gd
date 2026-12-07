@@ -8,7 +8,7 @@ enum Type {
 }
 
 enum Status {
-	NORMAL, CRITICAL, DEAD
+	HEALTHY, CRITICAL, DEAD
 }
 
 signal hp_did_update(current_hp: float)
@@ -21,7 +21,7 @@ const NEXT_LEVEL = 10
 @export var ability2: Ability
 @export var ability3: Ability
 
-var status: Status = Status.NORMAL
+var health_status: Status = Status.HEALTHY
 var stats: Stat = Stat.new()
 var hp: float = 100.0
 
@@ -114,10 +114,10 @@ func _update_status() -> void:
 	elif hp < 25:
 		new_status = Status.CRITICAL
 	else:
-		new_status = Status.NORMAL
+		new_status = Status.HEALTHY
 	
-	if status != new_status:
-		status = new_status
+	if health_status != new_status:
+		health_status = new_status
 		status_did_change.emit(new_status)
 
 

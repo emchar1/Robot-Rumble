@@ -14,7 +14,7 @@ enum Type {
 	HEALTH_PACK, REBOOT
 }
 
-signal readiness_changed(ability_is_ready: bool)
+signal readiness_changed(ready: bool)
 
 @export var type: Type
 

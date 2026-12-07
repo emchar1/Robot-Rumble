@@ -15,6 +15,10 @@ var lvl: int:
 	get:
 		return head.lvl + torso.lvl + arms.lvl + legs.lvl
 
+var is_dead: bool:
+	get:
+		return head.health_status == BodyPart.Status.DEAD
+
 
 # FUNCTIONS
 
@@ -52,7 +56,6 @@ func execute_abilities(target: Robot) -> void:
 
 func _status_changed(status: BodyPart.Status, type: BodyPart.Type) -> void:
 	if type == BodyPart.Type.HEAD and status == BodyPart.Status.DEAD:
-		print("You ded.")
 		died.emit()
 		return
 	

@@ -17,8 +17,8 @@ func _ready() -> void:
 	player.arms.setup(44, 4, 4)
 	player.legs.setup(5, 5, 5)
 	
-	player.died.connect(_make_game_over)
-	enemy.died.connect(_make_game_over)
+	player.died.connect(_make_game_over.bind(enemy))
+	enemy.died.connect(_make_game_over.bind(player))
 	
 	player.print_stats()
 	enemy.print_stats()
@@ -32,5 +32,6 @@ func _process(_delta: float) -> void:
 	battle_sim.simulate_turn(player, enemy)
 
 
-func _make_game_over() -> void:
+func _make_game_over(winner: Robot) -> void:
 	game_over = true
+	print(winner.robot_name, " IS THE WINNER!!!")
