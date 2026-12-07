@@ -72,6 +72,9 @@ func execute_ability(user: Robot, target: Robot) -> void:
 	if ready_abilities.is_empty():
 		return
 	
+	if user.is_dead or target.is_dead:
+		return
+	
 	var ability = ready_abilities.pop_front()
 	
 	ability.activate(user, target)

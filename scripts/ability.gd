@@ -69,36 +69,36 @@ func activate(user: Robot, target: Robot) -> void:
 		Type.BASIC_ATTACK:
 			var dmg := int(user.arms.stats.pwr + float(user.head.stats.pwr) / 3)
 			
-			target.head.update_hp(-dmg)
-			
 			print(user.robot_name, " attacks ", target.robot_name, " for ", \
 			dmg, " damage!")
+			
+			target.head.update_hp(-dmg)
 		Type.CHEST_CANNON:
 			var dmg := int(user.arms.stats.pwr \
 			+ float(user.head.stats.pwr) / 3) * 3
 			
-			target.head.update_hp(-dmg)
-			
 			print(user.robot_name, " fires Chest Cannon at ", \
 			target.robot_name, " for ", dmg, " dmg! It's SUPER effective!")
+			
+			target.head.update_hp(-dmg)
 		Type.MISSLE_BARRAGE:
 			var dmg := int((user.arms.stats.pwr \
 			+ float(user.head.stats.pwr) / 3) / 4)
+			
+			print(user.robot_name, " deploys Missle Barrage at ", \
+			target.robot_name, " for ", dmg, " damage!")
 			
 			target.head.update_hp(-dmg)
 			target.torso.update_hp(-dmg)
 			target.arms.update_hp(-dmg)
 			target.legs.update_hp(-dmg)
-			
-			print(user.robot_name, " deploys Missle Barrage at ", \
-		 	target.robot_name, " for ", dmg, " damage!")
 		Type.HEALTH_PACK:
 			var heal := int(user.torso.stats.pwr \
 			* float(user.head.stats.pwr) / 3)
 			
-			user.head.update_hp(heal)
-			
 			print(user.robot_name, " heals for ", heal, " HP!")
+			
+			user.head.update_hp(heal)
 	
 	user.print_stats()
 	target.print_stats()
