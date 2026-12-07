@@ -67,23 +67,31 @@ func activate(user: Robot, target: Robot) -> void:
 	# TODO: - Requires further implementation.
 	match type:
 		Type.BASIC_ATTACK:
-			var dmg := int(user.arms.stats.pwr + float(user.head.stats.pwr) / 3)
+			var dmg := int(
+				user.arms.stats.pwr + float(user.head.stats.pwr) / 3
+			)
 			
 			print(user.robot_name, " attacks ", target.robot_name, " for ", \
 			dmg, " damage!")
 			
 			target.head.update_hp(-dmg)
 		Type.CHEST_CANNON:
-			var dmg := int(user.arms.stats.pwr \
-			+ float(user.head.stats.pwr) / 3) * 3
+			var dmg := int(
+				user.arms.stats.pwr + float(user.head.stats.pwr) / 3
+			) * 3
 			
 			print(user.robot_name, " fires Chest Cannon at ", \
 			target.robot_name, " for ", dmg, " dmg! It's SUPER effective!")
 			
 			target.head.update_hp(-dmg)
+			target.reset_cooldowns()
 		Type.MISSLE_BARRAGE:
-			var dmg := int((user.arms.stats.pwr \
-			+ float(user.head.stats.pwr) / 3) / 4)
+			var dmg := int(
+				max(
+					1,
+					(user.arms.stats.pwr + float(user.head.stats.pwr) / 3) / 4
+				)
+			)
 			
 			print(user.robot_name, " deploys Missle Barrage at ", \
 			target.robot_name, " for ", dmg, " damage!")
@@ -93,8 +101,9 @@ func activate(user: Robot, target: Robot) -> void:
 			target.arms.update_hp(-dmg)
 			target.legs.update_hp(-dmg)
 		Type.HEALTH_PACK:
-			var heal := int(user.torso.stats.pwr \
-			* float(user.head.stats.pwr) / 3)
+			var heal := int(
+				user.torso.stats.pwr * float(user.head.stats.pwr) / 3
+			)
 			
 			print(user.robot_name, " heals for ", heal, " HP!")
 			

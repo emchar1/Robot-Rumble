@@ -23,17 +23,17 @@ var is_dead: bool:
 # FUNCTIONS
 
 func _ready() -> void:
-	# FIXME: - Test values
-	head.setup(12, 1, 3)
-	torso.setup(5, 6, 8)
-	arms.setup(2, 2, 4)
-	legs.setup(3, 1, 2)
-	
 	head.status_did_change.connect(_status_changed.bind(BodyPart.Type.HEAD))
 	torso.status_did_change.connect(_status_changed.bind(BodyPart.Type.TORSO))
 	arms.status_did_change.connect(_status_changed.bind(BodyPart.Type.ARMS))
 	legs.status_did_change.connect(_status_changed.bind(BodyPart.Type.LEGS))
-	pass
+
+
+func setup(stats_h: Stat, stats_t: Stat, stats_a: Stat, stats_l: Stat) -> void:
+	head.setup(stats_h.pwr, stats_h.def, stats_h.spd)
+	torso.setup(stats_t.pwr, stats_t.def, stats_t.spd)
+	arms.setup(stats_a.pwr, stats_a.def, stats_a.spd)
+	legs.setup(stats_l.pwr, stats_l.def, stats_l.spd)
 
 
 # GAMEPLAY FUNCTIONS
@@ -43,6 +43,13 @@ func update_cooldowns() -> void:
 	torso.update_ability_cooldowns()
 	arms.update_ability_cooldowns()
 	legs.update_ability_cooldowns()
+
+
+func reset_cooldowns() -> void:
+	head.reset_ability_cooldowns()
+	torso.reset_ability_cooldowns()
+	arms.reset_ability_cooldowns()
+	legs.reset_ability_cooldowns()
 
 
 func execute_abilities(target: Robot) -> void:

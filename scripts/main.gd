@@ -12,11 +12,20 @@ var game_over: bool = false
 # FUNCTIONS
 
 func _ready() -> void:
-	player.head.setup(2, 2, 2)
-	player.torso.setup(3, 3, 3)
-	player.arms.setup(44, 4, 4)
-	player.legs.setup(5, 5, 5)
+	player.setup(
+		Stat.new(1, 1, 1),
+		Stat.new(1, 1, 1),
+		Stat.new(2, 1, 1),
+		Stat.new(1, 1, 1)
+	)
 	
+	enemy.setup(
+		Stat.new(1, 1, 1),
+		Stat.new(1, 1, 1),
+		Stat.new(1, 1, 1),
+		Stat.new(1, 1, 1)
+	)
+
 	player.died.connect(_make_game_over.bind(enemy))
 	enemy.died.connect(_make_game_over.bind(player))
 	

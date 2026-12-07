@@ -61,6 +61,17 @@ func update_ability_cooldowns() -> void:
 		ability3.increment_cooldown()
 
 
+func reset_ability_cooldowns() -> void:
+	if ability1 != null:
+		ability1.reset_cooldown()
+	
+	if ability2 != null:
+		ability2.reset_cooldown()
+	
+	if ability3 != null:
+		ability3.reset_cooldown()
+
+
 func update_hp(value: float) -> void:
 	hp = max(min(100.0, hp + value), 0.0)
 	
