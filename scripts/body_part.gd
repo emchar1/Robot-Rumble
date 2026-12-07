@@ -29,11 +29,25 @@ var lvl: int:
 	get:
 		return _get_lvl(stats.pwr) + _get_lvl(stats.def) + _get_lvl(stats.spd)
 
+var ready_abilities: Array[Ability] = []
+
 
 # FUNCTIONS
 
 func setup(pwr: int, def: int, spd: int) -> void:
 	stats = Stat.new(pwr, def, spd)
+	
+	if ability1 != null:
+		if not ability1.readiness_changed.is_connected(_add_ability):
+			ability1.readiness_changed.connect(_add_ability.bind(ability1))
+	
+	if ability2 != null:
+		if not ability2.readiness_changed.is_connected(_add_ability):
+			ability2.readiness_changed.connect(_add_ability.bind(ability2))
+	
+	if ability3 != null:
+		if not ability3.readiness_changed.is_connected(_add_ability):
+			ability3.readiness_changed.connect(_add_ability.bind(ability3))
 
 
 func update_ability_cooldowns() -> void:
@@ -53,6 +67,17 @@ func update_hp(value: float) -> void:
 	hp_did_update.emit(hp)
 	_update_status()
 
+
+func execute_ability(user: Robot, target: Robot) -> void:
+	if ready_abilities.is_empty():
+		return
+	
+	var ability = ready_abilities.pop_front()
+	
+	ability.activate(user, target)
+
+
+# OUTPUT FUNCTIONS
 
 func print_stats() -> void:
 	var header: String = "   "
@@ -94,3 +119,12 @@ func _update_status() -> void:
 	if status != new_status:
 		status = new_status
 		status_did_change.emit(new_status)
+
+
+# SIGNAL CONNECTION FUNCTIONS
+
+func _add_ability(ready: bool, ability: Ability) -> void:
+	if not ready:
+		return
+	
+	ready_abilities.append(ability)

@@ -4,6 +4,7 @@ extends Node
 
 @export var seed_num: int
 var rng: RandomNumberGenerator
+var turn_count: int = 0
 
 
 # FUNCTIONS
@@ -19,10 +20,20 @@ func _ready() -> void:
 
 
 func simulate_battle(bot_a: Robot, bot_b: Robot) -> void:
+	print("== SIMULATING BATTLE: ", bot_a.name, " VS. ", bot_b.name, " ==")
 	pass
 
 
 func simulate_turn(bot_a: Robot, bot_b: Robot) -> void:
-	#print("== TURN ==")
+	turn_count += 1
+	print("== TURN ", turn_count, " ==")
+	
+	# Update Cooldowns
 	bot_a.update_cooldowns()
 	bot_b.update_cooldowns()
+	
+	# Issue Actions
+	bot_a.execute_abilities(bot_b)
+	bot_b.execute_abilities(bot_a)
+	
+	# Check Status

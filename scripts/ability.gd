@@ -58,11 +58,47 @@ func reset_cooldown() -> void:
 	cooldown = 0
 
 
-func activate() -> void:
+func activate(user: Robot, target: Robot) -> void:
 	if not is_ready:
 		return
 	
 	reset_cooldown()
 	
 	# TODO: - Requires further implementation.
-	print("Ability ", type, " activated!!!")
+	match type:
+		Type.BASIC_ATTACK:
+			var dmg := int(user.arms.stats.pwr + float(user.head.stats.pwr) / 3)
+			
+			target.head.update_hp(-dmg)
+			
+			print(user.robot_name, " attacks ", target.robot_name, " for ", \
+			dmg, " damage! ", target.robot_name, "'s HP: ", target.head.hp)
+		Type.CHEST_CANNON:
+			var dmg := int(user.arms.stats.pwr \
+			+ float(user.head.stats.pwr) / 3) * 3
+			
+			target.head.update_hp(-dmg)
+			
+			print(user.robot_name, " fires Chest Cannon at ", \
+			target.robot_name, " for ", dmg, " dmg! It's SUPER effective! ", \
+			target.robot_name, "'s HP: ", target.head.hp)
+		Type.MISSLE_BARRAGE:
+			var dmg := int((user.arms.stats.pwr \
+			+ float(user.head.stats.pwr) / 3) / 4)
+			
+			target.head.update_hp(-dmg)
+			target.torso.update_hp(-dmg)
+			target.arms.update_hp(-dmg)
+			target.legs.update_hp(-dmg)
+			
+			print(user.robot_name, " deploys Missle Barrage at ", \
+		 	target.robot_name, " for ", dmg, " damage! ", target.robot_name, \
+			"'s HP: ", target.head.hp)
+		Type.HEALTH_PACK:
+			var heal := int(user.torso.stats.pwr \
+			* float(user.head.stats.pwr) / 3)
+			
+			user.head.update_hp(heal)
+			
+			print(user.robot_name, " heals for ", heal, " HP! ", \
+			user.robot_name, "'s HP: ", user.head.hp)
