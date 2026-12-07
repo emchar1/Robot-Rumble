@@ -20,10 +20,9 @@ func _ready() -> void:
 	player.died.connect(_make_game_over)
 	enemy.died.connect(_make_game_over)
 	
-	print()
 	player.print_stats()
-	print()
 	enemy.print_stats()
+	print()
 
 
 func _process(_delta: float) -> void:
