@@ -16,10 +16,10 @@ var turn_time: float = 0.0
 
 func _ready() -> void:
 	var player_stats: Array[Stat] = [
-		Stat.new(1, 1, 1),
-		Stat.new(1, 1, 1),
-		Stat.new(2, 1, 1),
-		Stat.new(1, 1, 1)
+		Stat.new(4, 7, 12),
+		Stat.new(3, 3, 5),
+		Stat.new(10, 8, 2),
+		Stat.new(10, 10, 10)
 	]
 	
 	var enemy_stats: Array[Stat] = [

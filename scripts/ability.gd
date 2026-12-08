@@ -79,31 +79,14 @@ func activate(user: Robot, target: Robot, rng: RandomNumberGenerator) -> void:
 		Type.BASIC_ATTACK:
 			dmg = user.get_total_pwr(BodyPart.Type.ARMS)
 			
-			print(
-				user.robot_name,
-				" attacks ",
-				target.robot_name,
-				"'s ",
-				target_rand_part.get_type_description(),
-				" for ",
-				dmg,
-				" damage!"
-			)
+			_print_ability(user, target, "attacks", target_rand_part, dmg)
 			
 			target_rand_part.update_hp(-dmg)
 		Type.CHEST_CANNON:
 			dmg = user.get_total_pwr(BodyPart.Type.ARMS) * 3
 			
-			print(
-				user.robot_name,
-				" fires Chest Cannon at ",
-				target.robot_name,
-				"'s ",
-				target_rand_part.get_type_description(),
-				" for ",
-				dmg,
-				" damage! It's SUPER effective!"
-			)
+			_print_ability(user, target, "fires Chest Cannon at", 
+			target_rand_part, dmg)
 			
 			target_rand_part.update_hp(-dmg)
 			target.reset_cooldowns()
@@ -126,17 +109,29 @@ func activate(user: Robot, target: Robot, rng: RandomNumberGenerator) -> void:
 		Type.HEALTH_PACK:
 			dmg = user.get_total_pwr(BodyPart.Type.TORSO)
 			
-			print(
-				user.robot_name,
-				" heals ",
-				user_rand_part.get_type_description(),
-				" for ",
-				dmg,
-				" HP!"
-			)
+			_print_ability(user, user, "heals", user_rand_part, dmg)
 			
 			user_rand_part.update_hp(dmg)
 	
 	user.print_stats()
 	target.print_stats()
 	print()
+
+
+func _print_ability(
+	user: Robot,
+	target: Robot,
+	action: String,
+	part: BodyPart,
+	amount: int
+) -> void:
+	print(
+		user.robot_name,
+		" ", action, " ",
+		target.robot_name,
+		"'s ",
+		part.get_type_description(),
+		" for ",
+		amount,
+		" HP!"
+	)

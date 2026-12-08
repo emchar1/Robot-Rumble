@@ -72,12 +72,14 @@ func reset_ability_cooldowns() -> void:
 		ability3.reset_cooldown()
 
 
-func update_hp(value: float) -> void:
-	hp = max(min(100.0, hp + value), 0.0)
+func update_hp(amount: float) -> void:
+	hp = max(min(100.0, hp + amount), 0.0)
 	
 	hp_did_update.emit(hp)
 	_update_status()
 
+
+# ABILITY FUNCTIONS
 
 func activate_ability(
 	user: Robot,
