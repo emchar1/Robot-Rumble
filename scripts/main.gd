@@ -8,24 +8,30 @@ extends Node3D
 
 var game_over: bool = false
 
+const TIME_PER_TURN = 0.02
+var turn_time: float = 0.0
+
 
 # FUNCTIONS
 
 func _ready() -> void:
-	player.setup(
+	var player_stats: Array[Stat] = [
 		Stat.new(1, 1, 1),
 		Stat.new(1, 1, 1),
 		Stat.new(2, 1, 1),
 		Stat.new(1, 1, 1)
-	)
+	]
 	
-	enemy.setup(
+	var enemy_stats: Array[Stat] = [
 		Stat.new(1, 1, 1),
 		Stat.new(1, 1, 1),
 		Stat.new(1, 1, 1),
 		Stat.new(1, 1, 1)
-	)
-
+	]
+	
+	player.setup(player_stats)
+	enemy.setup(enemy_stats)
+	
 	player.died.connect(_make_game_over.bind(enemy))
 	enemy.died.connect(_make_game_over.bind(player))
 	
@@ -34,11 +40,15 @@ func _ready() -> void:
 	print()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if game_over:
 		return
 	
-	battle_sim.simulate_turn(player, enemy)
+	turn_time += delta
+	
+	if turn_time >= TIME_PER_TURN:
+		turn_time = 0.0
+		battle_sim.simulate_turn(player, enemy)
 
 
 func _make_game_over(winner: Robot) -> void:

@@ -21,31 +21,37 @@ signal readiness_changed(ready: bool)
 var is_ready: bool = false
 var cooldown: int = 0
 
-var cooldown_max: int:
+var type_dict: Dictionary:
 	get:
-		var max_cooldown := 1
+		var cooldown_max := 1
+		var description := "UNKNOWN"
 		
 		match type:
 			Type.BASIC_ATTACK:
-				max_cooldown = 1
+				cooldown_max = 1
+				description = "BASIC ATTACK"
 			Type.CHEST_CANNON:
-				max_cooldown = 3
+				cooldown_max = 30
+				description = "CHEST CANNON"
 			Type.MISSLE_BARRAGE:
-				max_cooldown = 4
+				cooldown_max = 4
+				description = "MISSLE BARRAGE"
 			Type.HEALTH_PACK:
-				max_cooldown = 3
+				cooldown_max = 3
+				description = "HEALTH PACK"
 			Type.REBOOT:
-				max_cooldown = 5
+				cooldown_max = 5
+				description = "REBOOT"
 		
-		return max_cooldown
+		return {"cooldown_max": cooldown_max, "description": description}
 
 
 # FUNCTIONS
 
 func increment_cooldown(step: int = 1) -> void:
-	cooldown = min(cooldown_max, cooldown + step)
+	cooldown = min(type_dict.cooldown_max, cooldown + step)
 	
-	if cooldown == cooldown_max and not is_ready:
+	if cooldown == type_dict.cooldown_max and not is_ready:
 		is_ready = true
 		readiness_changed.emit(is_ready)
 
@@ -58,56 +64,78 @@ func reset_cooldown() -> void:
 	cooldown = 0
 
 
-func activate(user: Robot, target: Robot) -> void:
+func activate(user: Robot, target: Robot, rng: RandomNumberGenerator) -> void:
 	if not is_ready:
 		return
 	
+	var dmg := 0
+	var user_rand_part := user.get_random_part(rng)
+	var target_rand_part := target.get_random_part(rng)
+	
 	reset_cooldown()
 	
-	# TODO: - Requires further implementation.
+	# TODO: - Make ROBUST!!!
 	match type:
 		Type.BASIC_ATTACK:
-			var dmg := int(
-				user.arms.stats.pwr + float(user.head.stats.pwr) / 3
+			dmg = user.get_total_pwr(BodyPart.Type.ARMS)
+			
+			print(
+				user.robot_name,
+				" attacks ",
+				target.robot_name,
+				"'s ",
+				target_rand_part.get_type_description(),
+				" for ",
+				dmg,
+				" damage!"
 			)
 			
-			print(user.robot_name, " attacks ", target.robot_name, " for ", \
-			dmg, " damage!")
-			
-			target.head.update_hp(-dmg)
+			target_rand_part.update_hp(-dmg)
 		Type.CHEST_CANNON:
-			var dmg := int(
-				user.arms.stats.pwr + float(user.head.stats.pwr) / 3
-			) * 3
+			dmg = user.get_total_pwr(BodyPart.Type.ARMS) * 3
 			
-			print(user.robot_name, " fires Chest Cannon at ", \
-			target.robot_name, " for ", dmg, " dmg! It's SUPER effective!")
+			print(
+				user.robot_name,
+				" fires Chest Cannon at ",
+				target.robot_name,
+				"'s ",
+				target_rand_part.get_type_description(),
+				" for ",
+				dmg,
+				" damage! It's SUPER effective!"
+			)
 			
-			target.head.update_hp(-dmg)
+			target_rand_part.update_hp(-dmg)
 			target.reset_cooldowns()
 		Type.MISSLE_BARRAGE:
-			var dmg := int(
-				max(
-					1,
-					(user.arms.stats.pwr + float(user.head.stats.pwr) / 3) / 4
-				)
+			dmg = int(max(
+				1.0, float(user.get_total_pwr(BodyPart.Type.ARMS)) / 4.0
+			))
+			
+			print(
+				user.robot_name,
+				" deploys Missle Barrage at ",
+				target.robot_name,
+				" for ",
+				dmg,
+				" damage to all parts!"
 			)
 			
-			print(user.robot_name, " deploys Missle Barrage at ", \
-			target.robot_name, " for ", dmg, " damage!")
-			
-			target.head.update_hp(-dmg)
-			target.torso.update_hp(-dmg)
-			target.arms.update_hp(-dmg)
-			target.legs.update_hp(-dmg)
+			for part in target.body_parts:
+				part.update_hp(-dmg)
 		Type.HEALTH_PACK:
-			var heal := int(
-				user.torso.stats.pwr * float(user.head.stats.pwr) / 3
+			dmg = user.get_total_pwr(BodyPart.Type.TORSO)
+			
+			print(
+				user.robot_name,
+				" heals ",
+				user_rand_part.get_type_description(),
+				" for ",
+				dmg,
+				" HP!"
 			)
 			
-			print(user.robot_name, " heals for ", heal, " HP!")
-			
-			user.head.update_hp(heal)
+			user_rand_part.update_hp(dmg)
 	
 	user.print_stats()
 	target.print_stats()

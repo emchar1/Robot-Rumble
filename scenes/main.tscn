@@ -6,68 +6,68 @@
 [ext_resource type="Script" uid="uid://bfs3ohwwo20um" path="res://scripts/ability.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://lxslm0jcouak" path="res://scripts/battle_sim.gd" id="6_tefeu"]
 
-[sub_resource type="Resource" id="Resource_0wfyh"]
+[sub_resource type="Resource" id="Resource_85g3d"]
+script = ExtResource("3_sugp2")
+metadata/_custom_type_script = "uid://bggddulquqcgl"
+
+[sub_resource type="Resource" id="Resource_ya4ey"]
+script = ExtResource("5_tbgi4")
+type = 1
+metadata/_custom_type_script = "uid://bfs3ohwwo20um"
+
+[sub_resource type="Resource" id="Resource_eb6dy"]
+script = ExtResource("5_tbgi4")
+type = 2
+metadata/_custom_type_script = "uid://bfs3ohwwo20um"
+
+[sub_resource type="Resource" id="Resource_choun"]
+script = ExtResource("3_sugp2")
+type = 1
+ability1 = SubResource("Resource_ya4ey")
+ability2 = SubResource("Resource_eb6dy")
+metadata/_custom_type_script = "uid://bggddulquqcgl"
+
+[sub_resource type="Resource" id="Resource_jkv2x"]
+script = ExtResource("5_tbgi4")
+metadata/_custom_type_script = "uid://bfs3ohwwo20um"
+
+[sub_resource type="Resource" id="Resource_trceg"]
+script = ExtResource("3_sugp2")
+type = 2
+ability1 = SubResource("Resource_jkv2x")
+metadata/_custom_type_script = "uid://bggddulquqcgl"
+
+[sub_resource type="Resource" id="Resource_a8y0u"]
+script = ExtResource("3_sugp2")
+type = 3
+metadata/_custom_type_script = "uid://bggddulquqcgl"
+
+[sub_resource type="Resource" id="Resource_tbgi4"]
 script = ExtResource("3_sugp2")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
 
 [sub_resource type="Resource" id="Resource_tefeu"]
 script = ExtResource("5_tbgi4")
-type = 1
+type = 3
 metadata/_custom_type_script = "uid://bfs3ohwwo20um"
 
-[sub_resource type="Resource" id="Resource_tbgi4"]
-script = ExtResource("5_tbgi4")
-type = 2
-metadata/_custom_type_script = "uid://bfs3ohwwo20um"
-
-[sub_resource type="Resource" id="Resource_jyhfs"]
+[sub_resource type="Resource" id="Resource_o6xl0"]
 script = ExtResource("3_sugp2")
 type = 1
 ability1 = SubResource("Resource_tefeu")
-ability2 = SubResource("Resource_tbgi4")
-metadata/_custom_type_script = "uid://bggddulquqcgl"
-
-[sub_resource type="Resource" id="Resource_dp3eg"]
-script = ExtResource("5_tbgi4")
-metadata/_custom_type_script = "uid://bfs3ohwwo20um"
-
-[sub_resource type="Resource" id="Resource_0ld40"]
-script = ExtResource("3_sugp2")
-type = 2
-ability1 = SubResource("Resource_dp3eg")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
 
 [sub_resource type="Resource" id="Resource_tipki"]
-script = ExtResource("3_sugp2")
-type = 3
-metadata/_custom_type_script = "uid://bggddulquqcgl"
-
-[sub_resource type="Resource" id="Resource_choun"]
-script = ExtResource("3_sugp2")
-metadata/_custom_type_script = "uid://bggddulquqcgl"
-
-[sub_resource type="Resource" id="Resource_o6xl0"]
-script = ExtResource("5_tbgi4")
-type = 3
-metadata/_custom_type_script = "uid://bfs3ohwwo20um"
-
-[sub_resource type="Resource" id="Resource_ya4ey"]
-script = ExtResource("3_sugp2")
-type = 1
-ability1 = SubResource("Resource_o6xl0")
-metadata/_custom_type_script = "uid://bggddulquqcgl"
-
-[sub_resource type="Resource" id="Resource_gqmmt"]
 script = ExtResource("5_tbgi4")
 metadata/_custom_type_script = "uid://bfs3ohwwo20um"
 
-[sub_resource type="Resource" id="Resource_eb6dy"]
+[sub_resource type="Resource" id="Resource_jbj1t"]
 script = ExtResource("3_sugp2")
 type = 2
-ability1 = SubResource("Resource_gqmmt")
+ability1 = SubResource("Resource_tipki")
 metadata/_custom_type_script = "uid://bggddulquqcgl"
 
-[sub_resource type="Resource" id="Resource_trceg"]
+[sub_resource type="Resource" id="Resource_muem4"]
 script = ExtResource("3_sugp2")
 type = 3
 metadata/_custom_type_script = "uid://bggddulquqcgl"
@@ -77,17 +77,12 @@ script = ExtResource("1_o5qli")
 
 [node name="PlayerRobot" parent="." unique_id=1860308755 instance=ExtResource("2_0wfyh")]
 robot_name = "Player"
-head = SubResource("Resource_0wfyh")
-torso = SubResource("Resource_jyhfs")
-arms = SubResource("Resource_0ld40")
-legs = SubResource("Resource_tipki")
+body_parts = Array[ExtResource("3_sugp2")]([SubResource("Resource_85g3d"), SubResource("Resource_choun"), SubResource("Resource_trceg"), SubResource("Resource_a8y0u")])
 
 [node name="EnemyRobot" parent="." unique_id=457180263 instance=ExtResource("2_0wfyh")]
 robot_name = "Enemy"
-head = SubResource("Resource_choun")
-torso = SubResource("Resource_ya4ey")
-arms = SubResource("Resource_eb6dy")
-legs = SubResource("Resource_trceg")
+body_parts = Array[ExtResource("3_sugp2")]([SubResource("Resource_tbgi4"), SubResource("Resource_o6xl0"), SubResource("Resource_jbj1t"), SubResource("Resource_muem4")])
 
 [node name="BattleSim" type="Node" parent="." unique_id=471071224]
 script = ExtResource("6_tefeu")
+seed_num = 654645

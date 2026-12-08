@@ -79,16 +79,39 @@ func update_hp(value: float) -> void:
 	_update_status()
 
 
-func execute_ability(user: Robot, target: Robot) -> void:
+func activate_ability(
+	user: Robot,
+	target: Robot,
+	rng: RandomNumberGenerator
+) -> void:
 	if ready_abilities.is_empty():
 		return
 	
 	if user.is_dead or target.is_dead:
 		return
 	
-	var ability = ready_abilities.pop_front()
+	print(user.robot_name, "'s available abilities: ", ready_abilities.size())
+	for ready_ability in ready_abilities:
+		print("   ", ready_ability.type_dict.description)
 	
-	ability.activate(user, target)
+	var ability = ready_abilities.pop_front()
+	ability.activate(user, target, rng)
+
+
+func get_type_description() -> String:
+	var desc: String = ""
+	
+	match type:
+		BodyPart.Type.HEAD:
+			desc = "HEAD"
+		BodyPart.Type.TORSO:
+			desc = "TRSO"
+		BodyPart.Type.ARMS:
+			desc = "ARMS"
+		BodyPart.Type.LEGS:
+			desc = "LEGS"
+	
+	return desc
 
 
 # OUTPUT FUNCTIONS
@@ -96,16 +119,7 @@ func execute_ability(user: Robot, target: Robot) -> void:
 func print_stats() -> void:
 	var header: String = "   "
 	
-	match type:
-		BodyPart.Type.HEAD:
-			header += "HEAD"
-		BodyPart.Type.TORSO:
-			header += "TRSO"
-		BodyPart.Type.ARMS:
-			header += "ARMS"
-		BodyPart.Type.LEGS:
-			header += "LEGS"
-	
+	header += get_type_description()
 	header += " LV" + str(lvl) + ": " + str(int(hp))
 	header += ", " + str(stats.pwr)
 	header += ", " + str(stats.def)
