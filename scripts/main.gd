@@ -8,7 +8,7 @@ extends Node3D
 
 var game_over: bool = false
 
-const TIME_PER_TURN = 0.02
+const TIME_PER_TURN = 0.1
 var turn_time: float = 0.0
 
 

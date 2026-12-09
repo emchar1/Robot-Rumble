@@ -17,9 +17,7 @@ signal status_did_change(current_status: Status)
 const NEXT_LEVEL = 10
 
 @export var type: Type
-@export var ability1: Ability
-@export var ability2: Ability
-@export var ability3: Ability
+@export var abilities: Array[Ability]
 
 var health_status: Status = Status.HEALTHY
 var stats: Stat = Stat.new()
@@ -37,39 +35,22 @@ var ready_abilities: Array[Ability] = []
 func setup(pwr: int, def: int, spd: int) -> void:
 	stats = Stat.new(pwr, def, spd)
 	
-	if ability1 != null:
-		if not ability1.readiness_changed.is_connected(_add_ability):
-			ability1.readiness_changed.connect(_add_ability.bind(ability1))
-	
-	if ability2 != null:
-		if not ability2.readiness_changed.is_connected(_add_ability):
-			ability2.readiness_changed.connect(_add_ability.bind(ability2))
-	
-	if ability3 != null:
-		if not ability3.readiness_changed.is_connected(_add_ability):
-			ability3.readiness_changed.connect(_add_ability.bind(ability3))
+	for ability in abilities:
+		if ability != null:
+			if not ability.readiness_changed.is_connected(_add_ability):
+				ability.readiness_changed.connect(_add_ability.bind(ability))
 
 
 func update_ability_cooldowns() -> void:
-	if ability1 != null:
-		ability1.increment_cooldown()
-	
-	if ability2 != null:
-		ability2.increment_cooldown()
-	
-	if ability3 != null:
-		ability3.increment_cooldown()
+	for ability in abilities:
+		if ability != null:
+			ability.increment_cooldown()
 
 
 func reset_ability_cooldowns() -> void:
-	if ability1 != null:
-		ability1.reset_cooldown()
-	
-	if ability2 != null:
-		ability2.reset_cooldown()
-	
-	if ability3 != null:
-		ability3.reset_cooldown()
+	for ability in abilities:
+		if ability != null:
+			ability.reset_cooldown()
 
 
 func update_hp(amount: float) -> void:
