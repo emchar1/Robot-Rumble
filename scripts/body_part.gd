@@ -97,7 +97,7 @@ func activate_ability(
 		print("   ", ready_ability.type_dict.description)
 	
 	var ability = ready_abilities.pop_front()
-	ability.activate(user, target, rng)
+	ability.activate(self, user, target, rng)
 
 
 func get_type_description() -> String:

@@ -46,7 +46,8 @@ func setup(stats: Array[Stat]) -> void:
 
 func update_cooldowns() -> void:
 	for part in body_parts:
-		part.update_ability_cooldowns()
+		if part.health_status != BodyPart.Status.DEAD:
+			part.update_ability_cooldowns()
 
 
 func reset_cooldowns() -> void:
@@ -56,7 +57,43 @@ func reset_cooldowns() -> void:
 
 func activate_abilities(target: Robot, rng: RandomNumberGenerator) -> void:
 	for part in body_parts:
-		part.activate_ability(self, target, rng)
+		if part.health_status != BodyPart.Status.DEAD:
+			part.activate_ability(self, target, rng)
+
+
+# DAMAGE/HEAL FUNCTIONS
+
+func deal_damage(base_dmg: float, user_part: BodyPart) -> int:
+	var dmg_dealt := base_dmg * get_total_pwr(user_part.type)
+	
+	print("   ...dealing damage - base_dmg: ", base_dmg, ", dmg_dealt: ",
+	dmg_dealt, ", user_part: ", user_part.get_type_description())
+	
+	return int(dmg_dealt)
+
+
+func receive_damage(dmg: float, base_def: float, target_part: BodyPart) -> int:
+	var dmg_rcvd := base_def * get_total_def(target_part.type)
+	var dmg_dealt := int(max(1, dmg - dmg_rcvd))
+	
+	target_part.update_hp(-dmg_dealt)
+	
+	print("   ...receiving damage - dmg: ", dmg, ", base_def: ",
+	base_def, ", target_part: ", target_part.get_type_description(), 
+	", dmg_rcvd: ", dmg_rcvd, ", dmg_dealt: ", dmg_dealt)
+	
+	return dmg_dealt
+
+
+func heal(base_heal: float, user_part: BodyPart) -> int:
+	var heal_amt := base_heal * get_total_pwr(user_part.type)
+	
+	user_part.update_hp(heal_amt)
+	
+	print("   ...healing - base_heal: ", base_heal, ", heal_amt: ", heal_amt,
+	", user_part: ", user_part.get_type_description())
+	
+	return int(heal_amt)
 
 
 # GET BODY PART FUNCTIONS
@@ -77,8 +114,26 @@ func get_legs() -> BodyPart:
 	return get_body_part(BodyPart.Type.LEGS)
 
 
-func get_random_part(rng: RandomNumberGenerator) -> BodyPart:
-	return get_body_part(rng.randi_range(0, BodyPart.Type.size() - 1))
+func get_random_part(
+	rng: RandomNumberGenerator,
+	exclude_dead: bool = false,
+	exclude_full_health: bool = false
+) -> BodyPart:
+	var candidates: Array[BodyPart] = []
+	
+	for part in body_parts:
+		if exclude_dead and part.health_status == BodyPart.Status.DEAD:
+			continue
+		
+		if exclude_full_health and part.hp >= 100:
+			continue
+		
+		candidates.append(part)
+	
+	if candidates.is_empty():
+		return null
+	
+	return candidates[rng.randi_range(0, candidates.size() - 1)]
 
 
 func get_body_part(type: BodyPart.Type) -> BodyPart:

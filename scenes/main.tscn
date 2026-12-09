@@ -85,4 +85,4 @@ body_parts = Array[ExtResource("3_sugp2")]([SubResource("Resource_tbgi4"), SubRe
 
 [node name="BattleSim" type="Node" parent="." unique_id=471071224]
 script = ExtResource("6_tefeu")
-seed_num = 654645
+seed_num = 8

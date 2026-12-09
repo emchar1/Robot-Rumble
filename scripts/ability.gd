@@ -16,6 +16,10 @@ enum Type {
 
 signal readiness_changed(ready: bool)
 
+const BASE_DMG = 20
+const BASE_HEAL = 5
+const BASE_DEF = 5
+
 @export var type: Type
 
 var is_ready: bool = false
@@ -31,7 +35,7 @@ var type_dict: Dictionary:
 				cooldown_max = 1
 				description = "BASIC ATTACK"
 			Type.CHEST_CANNON:
-				cooldown_max = 30
+				cooldown_max = 3
 				description = "CHEST CANNON"
 			Type.MISSLE_BARRAGE:
 				cooldown_max = 4
@@ -64,54 +68,59 @@ func reset_cooldown() -> void:
 	cooldown = 0
 
 
-func activate(user: Robot, target: Robot, rng: RandomNumberGenerator) -> void:
+func activate(
+	user_body_part: BodyPart,
+	user: Robot,
+	target: Robot,
+	rng: RandomNumberGenerator
+) -> void:
 	if not is_ready:
 		return
 	
 	var dmg := 0
-	var user_rand_part := user.get_random_part(rng)
-	var target_rand_part := target.get_random_part(rng)
 	
 	reset_cooldown()
 	
 	# TODO: - Make ROBUST!!!
 	match type:
 		Type.BASIC_ATTACK:
-			dmg = user.get_total_pwr(BodyPart.Type.ARMS)
+			var target_rand_part := target.get_random_part(rng, true)
+			var dmg_dealt := user.deal_damage(BASE_DMG, user_body_part)
+			
+			dmg = target.receive_damage(dmg_dealt, BASE_DEF, target_rand_part)
 			
 			_print_ability(user, target, "attacks", target_rand_part, dmg)
-			
-			target_rand_part.update_hp(-dmg)
 		Type.CHEST_CANNON:
-			dmg = user.get_total_pwr(BodyPart.Type.ARMS) * 3
+			var target_rand_part := target.get_random_part(rng, true)
+			var dmg_dealt := user.deal_damage(BASE_DMG * 1.0, user_body_part)
 			
-			_print_ability(user, target, "fires Chest Cannon at", 
-			target_rand_part, dmg)
-			
-			target_rand_part.update_hp(-dmg)
+			dmg = target.receive_damage(dmg_dealt, BASE_DEF, target_rand_part)
 			target.reset_cooldowns()
+			
+			_print_ability(user, target, "fires Chest Cannon at",
+			target_rand_part, dmg)
 		Type.MISSLE_BARRAGE:
-			dmg = int(max(
-				1.0, float(user.get_total_pwr(BodyPart.Type.ARMS)) / 4.0
-			))
+			var dmg_dealt := user.deal_damage(
+				float(BASE_DMG) / 4,
+				user_body_part
+			)
+			
+			for part in target.body_parts:
+				target.receive_damage(dmg_dealt, float(BASE_DEF) / 4, part)
 			
 			print(
 				user.robot_name,
 				" deploys Missle Barrage at ",
 				target.robot_name,
 				" for ",
-				dmg,
+				dmg_dealt,
 				" damage to all parts!"
 			)
-			
-			for part in target.body_parts:
-				part.update_hp(-dmg)
 		Type.HEALTH_PACK:
-			dmg = user.get_total_pwr(BodyPart.Type.TORSO)
+			var user_rand_part := user.get_random_part(rng, true, true)
+			var heal_amt := user.heal(BASE_HEAL, user_rand_part)
 			
-			_print_ability(user, user, "heals", user_rand_part, dmg)
-			
-			user_rand_part.update_hp(dmg)
+			_print_ability(user, user, "heals", user_rand_part, heal_amt)
 	
 	user.print_stats()
 	target.print_stats()
