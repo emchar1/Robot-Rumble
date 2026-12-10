@@ -26,6 +26,8 @@ var is_dead: bool:
 		else:
 			return true
 
+var ready_abilities: Array[Dictionary] = []
+
 
 # FUNCTIONS
 
@@ -40,6 +42,13 @@ func setup(stats: Array[Stat]) -> void:
 	
 	for i in range(body_parts.size()):
 		body_parts[i].setup(stats[i].pwr, stats[i].def, stats[i].spd)
+		
+		for ability in body_parts[i].abilities:
+			if ability != null \
+			and not ability.readiness_changed.is_connected(_add_ability):
+				ability.readiness_changed.connect(
+					_add_ability.bind(ability, body_parts[i])
+				)
 
 
 # GAMEPLAY FUNCTIONS
@@ -53,12 +62,42 @@ func update_cooldowns() -> void:
 func reset_cooldowns() -> void:
 	for part in body_parts:
 		part.reset_ability_cooldowns()
+	
+	ready_abilities.clear()
 
 
 func activate_abilities(target: Robot, rng: RandomNumberGenerator) -> void:
-	for part in body_parts:
-		if part.health_status != BodyPart.Status.DEAD:
-			part.activate_ability(self, target, rng)
+	if ready_abilities.is_empty():
+		return
+	
+	if is_dead or target.is_dead:
+		return
+	
+	print(robot_name, " available abilities: ", ready_abilities.size())
+	for i in range(ready_abilities.size()):
+		var _ability = ready_abilities[i]["ability"] as Ability
+		var _body_part = ready_abilities[i]["body_part"] as BodyPart
+		
+		print(
+			"   ",
+			i,
+			": ",
+			_body_part.get_type_description(),
+			" -> ",
+			_ability.type_dict.description,
+			" (",
+			_ability.cooldown,
+			"/",
+			_ability.type_dict["cooldown_max"],
+			")"
+		)
+	
+	var ability_dict = ready_abilities.pop_front()
+	var ability = ability_dict["ability"] as Ability
+	var body_part = ability_dict["body_part"] as BodyPart
+	
+	if ability and body_part:
+		ability.activate(body_part, self, target, rng)
 
 
 # DAMAGE/HEAL FUNCTIONS
@@ -182,6 +221,13 @@ func _status_changed(status: BodyPart.Status, type: BodyPart.Type) -> void:
 		#torso.ability3.activate(self, self)
 
 
+func _add_ability(is_ready: bool, ability: Ability, part: BodyPart) -> void:
+	if not is_ready:
+		return
+	
+	ready_abilities.append({"ability": ability, "body_part": part})
+
+
 # OUTPUT FUNCTIONS
 
 func print_stats() -> void:
@@ -189,3 +235,22 @@ func print_stats() -> void:
 	
 	for part in body_parts:
 		part.print_stats()
+	
+	print("     ", robot_name, " available abilities: ", ready_abilities.size())
+	for i in range(ready_abilities.size()):
+		var _ability = ready_abilities[i]["ability"] as Ability
+		var _body_part = ready_abilities[i]["body_part"] as BodyPart
+		
+		print(
+			"        ",
+			i,
+			": ",
+			_body_part.get_type_description(),
+			" -> ",
+			_ability.type_dict.description,
+			" (",
+			_ability.cooldown,
+			"/",
+			_ability.type_dict["cooldown_max"],
+			")"
+		)

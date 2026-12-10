@@ -27,18 +27,11 @@ var lvl: int:
 	get:
 		return _get_lvl(stats.pwr) + _get_lvl(stats.def) + _get_lvl(stats.spd)
 
-var ready_abilities: Array[Ability] = []
-
 
 # FUNCTIONS
 
 func setup(pwr: int, def: int, spd: int) -> void:
 	stats = Stat.new(pwr, def, spd)
-	
-	for ability in abilities:
-		if ability != null:
-			if not ability.readiness_changed.is_connected(_add_ability):
-				ability.readiness_changed.connect(_add_ability.bind(ability))
 
 
 func update_ability_cooldowns() -> void:
@@ -60,26 +53,7 @@ func update_hp(amount: float) -> void:
 	_update_status()
 
 
-# ABILITY FUNCTIONS
-
-func activate_ability(
-	user: Robot,
-	target: Robot,
-	rng: RandomNumberGenerator
-) -> void:
-	if ready_abilities.is_empty():
-		return
-	
-	if user.is_dead or target.is_dead:
-		return
-	
-	print(user.robot_name, "'s available abilities: ", ready_abilities.size())
-	for ready_ability in ready_abilities:
-		print("   ", ready_ability.type_dict.description)
-	
-	var ability = ready_abilities.pop_front()
-	ability.activate(self, user, target, rng)
-
+# OUTPUT FUNCTIONS
 
 func get_type_description() -> String:
 	var desc: String = ""
@@ -96,8 +70,6 @@ func get_type_description() -> String:
 	
 	return desc
 
-
-# OUTPUT FUNCTIONS
 
 func print_stats() -> void:
 	var header: String = "   "
@@ -130,12 +102,3 @@ func _update_status() -> void:
 	if health_status != new_status:
 		health_status = new_status
 		status_did_change.emit(new_status)
-
-
-# SIGNAL CONNECTION FUNCTIONS
-
-func _add_ability(ready: bool, ability: Ability) -> void:
-	if not ready:
-		return
-	
-	ready_abilities.append(ability)

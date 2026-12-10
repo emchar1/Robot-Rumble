@@ -135,6 +135,7 @@ func _print_ability(
 	amount: int
 ) -> void:
 	print(
+		"<<<",
 		user.robot_name,
 		" ", action, " ",
 		target.robot_name,
@@ -142,5 +143,5 @@ func _print_ability(
 		part.get_type_description(),
 		" for ",
 		amount,
-		" HP!"
+		" HP!>>>"
 	)
