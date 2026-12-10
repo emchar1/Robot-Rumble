@@ -17,11 +17,24 @@ var lvl: int:
 		
 		return level
 
+var combined_stats: Stat:
+	get:
+		var pwr: int = 0
+		var def: int = 0
+		var spd: int = 0
+		
+		for part in body_parts:
+			pwr += get_total_pwr(part.type)
+			def += get_total_def(part.type)
+			spd += get_total_spd(part.type)
+		
+		return Stat.new(pwr, def, spd)
+
 var is_dead: bool:
 	get:
 		var head = get_head()
 		
-		if head != null:
+		if head:
 			return head.health_status == BodyPart.Status.DEAD
 		else:
 			return true
@@ -44,7 +57,7 @@ func setup(stats: Array[Stat]) -> void:
 		body_parts[i].setup(stats[i].pwr, stats[i].def, stats[i].spd)
 		
 		for ability in body_parts[i].abilities:
-			if ability != null \
+			if ability \
 			and not ability.readiness_changed.is_connected(_add_ability):
 				ability.readiness_changed.connect(
 					_add_ability.bind(ability, body_parts[i])
@@ -56,7 +69,7 @@ func setup(stats: Array[Stat]) -> void:
 func update_cooldowns() -> void:
 	for part in body_parts:
 		if part.health_status != BodyPart.Status.DEAD:
-			part.update_ability_cooldowns()
+			part.update_ability_cooldowns(get_total_spd(part.type))
 
 
 func reset_cooldowns() -> void:
@@ -92,12 +105,20 @@ func activate_abilities(target: Robot, rng: RandomNumberGenerator) -> void:
 			")"
 		)
 	
-	var ability_dict = ready_abilities.pop_front()
-	var ability = ability_dict["ability"] as Ability
-	var body_part = ability_dict["body_part"] as BodyPart
+	var attempts_left := ready_abilities.size()
 	
-	if ability and body_part:
-		ability.activate(body_part, self, target, rng)
+	while attempts_left > 0:
+		var ability_dict = ready_abilities.pop_front()
+		var ability = ability_dict["ability"] as Ability
+		var body_part = ability_dict["body_part"] as BodyPart
+		
+		attempts_left -= 1
+		
+		if not ability or not body_part:
+			continue
+		
+		if ability.activate(body_part, self, target, rng):
+			return
 
 
 # DAMAGE/HEAL FUNCTIONS
@@ -105,8 +126,8 @@ func activate_abilities(target: Robot, rng: RandomNumberGenerator) -> void:
 func deal_damage(base_dmg: float, user_part: BodyPart) -> int:
 	var dmg_dealt := base_dmg * get_total_pwr(user_part.type)
 	
-	print("   ...dealing damage - base_dmg: ", base_dmg, ", dmg_dealt: ",
-	dmg_dealt, ", user_part: ", user_part.get_type_description())
+	#print("   ...dealing damage - base_dmg: ", base_dmg, ", dmg_dealt: ",
+	#dmg_dealt, ", user_part: ", user_part.get_type_description())
 	
 	return int(dmg_dealt)
 
@@ -117,9 +138,9 @@ func receive_damage(dmg: float, base_def: float, target_part: BodyPart) -> int:
 	
 	target_part.update_hp(-dmg_dealt)
 	
-	print("   ...receiving damage - dmg: ", dmg, ", base_def: ",
-	base_def, ", target_part: ", target_part.get_type_description(), 
-	", dmg_rcvd: ", dmg_rcvd, ", dmg_dealt: ", dmg_dealt)
+	#print("   ...receiving damage - dmg: ", dmg, ", base_def: ",
+	#base_def, ", target_part: ", target_part.get_type_description(), 
+	#", dmg_rcvd: ", dmg_rcvd, ", dmg_dealt: ", dmg_dealt)
 	
 	return dmg_dealt
 
@@ -129,8 +150,8 @@ func heal(base_heal: float, user_part: BodyPart) -> int:
 	
 	user_part.update_hp(heal_amt)
 	
-	print("   ...healing - base_heal: ", base_heal, ", heal_amt: ", heal_amt,
-	", user_part: ", user_part.get_type_description())
+	#print("   ...healing - base_heal: ", base_heal, ", heal_amt: ", heal_amt,
+	#", user_part: ", user_part.get_type_description())
 	
 	return int(heal_amt)
 
@@ -170,6 +191,7 @@ func get_random_part(
 		candidates.append(part)
 	
 	if candidates.is_empty():
+		print("Robot.get_random_part() returned null.")
 		return null
 	
 	return candidates[rng.randi_range(0, candidates.size() - 1)]
@@ -180,6 +202,7 @@ func get_body_part(type: BodyPart.Type) -> BodyPart:
 		if part.type == type:
 			return part
 	
+	print("Robot.get_body_part() returned null.")
 	return null
 
 
@@ -201,13 +224,17 @@ func get_total_stat(stat_type: Stat.Type, part_type: BodyPart.Type) -> int:
 	var part := get_body_part(part_type)
 	var head := get_head()
 	
-	if part == null or head == null:
+	if not part or not head:
 		return 0
 	
 	var part_stat := part.stats.get_stat(stat_type)
 	var head_stat := head.stats.get_stat(stat_type)
+	var head_stat_bonus := 0.0
 	
-	return int(float(part_stat) + float(head_stat) / 3.0)
+	if part_type != BodyPart.Type.HEAD:
+		head_stat_bonus = float(head_stat) / 3.0
+	
+	return int(float(part_stat) + head_stat_bonus)
 
 
 # SIGNAL CONNECTION FUNCTIONS
@@ -231,7 +258,13 @@ func _add_ability(is_ready: bool, ability: Ability, part: BodyPart) -> void:
 # OUTPUT FUNCTIONS
 
 func print_stats() -> void:
-	print(robot_name, " LV", lvl)
+	print(robot_name.to_upper())
+	print(
+		"   LV: ", lvl,
+		", PWR: ", combined_stats.pwr, 
+		", DEF: ", combined_stats.def, 
+		", SPD: ", combined_stats.spd
+	)
 	
 	for part in body_parts:
 		part.print_stats()

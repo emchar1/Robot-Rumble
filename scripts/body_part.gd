@@ -34,15 +34,15 @@ func setup(pwr: int, def: int, spd: int) -> void:
 	stats = Stat.new(pwr, def, spd)
 
 
-func update_ability_cooldowns() -> void:
+func update_ability_cooldowns(step: int) -> void:
 	for ability in abilities:
-		if ability != null:
-			ability.increment_cooldown()
+		if ability:
+			ability.increment_cooldown(step)
 
 
 func reset_ability_cooldowns() -> void:
 	for ability in abilities:
-		if ability != null:
+		if ability:
 			ability.reset_cooldown()
 
 

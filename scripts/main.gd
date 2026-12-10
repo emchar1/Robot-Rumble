@@ -16,17 +16,17 @@ var turn_time: float = 0.0
 
 func _ready() -> void:
 	var player_stats: Array[Stat] = [
-		Stat.new(1, 1, 1),
-		Stat.new(1, 1, 1),
-		Stat.new(1, 1, 1),
-		Stat.new(1, 1, 1)
+		Stat.new(1, 1, 9), #HEAD
+		Stat.new(50, 1, 1), #TORSO
+		Stat.new(1, 1, 1), #ARMS
+		Stat.new(1, 1, 1) #LEGS
 	]
 	
 	var enemy_stats: Array[Stat] = [
-		Stat.new(1, 1, 1),
-		Stat.new(1, 1, 1),
-		Stat.new(1, 1, 1),
-		Stat.new(1, 1, 1)
+		Stat.new(1, 1, 9), #HEAD
+		Stat.new(1, 1, 25), #TORSO
+		Stat.new(1, 1, 25), #ARMS
+		Stat.new(1, 1, 25) #LEGS
 	]
 	
 	player.setup(player_stats)
