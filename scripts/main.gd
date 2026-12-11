@@ -6,22 +6,25 @@ extends Node3D
 @onready var enemy = $EnemyRobot
 @onready var battle_sim = $BattleSim
 
+var player_wins: int = 0
+var enemy_wins: int = 0
+
 
 # FUNCTIONS
 
 func _ready() -> void:
 	var player_stats: Array[Stat] = [
-		Stat.new(1, 1, 9), #HEAD
-		Stat.new(50, 1, 1), #TORSO
+		Stat.new(1, 1, 1), #HEAD
+		Stat.new(1, 1, 1), #TORSO
 		Stat.new(1, 1, 1), #ARMS
 		Stat.new(1, 1, 1) #LEGS
 	]
 	
 	var enemy_stats: Array[Stat] = [
-		Stat.new(1, 1, 9), #HEAD
-		Stat.new(1, 1, 25), #TORSO
-		Stat.new(1, 1, 25), #ARMS
-		Stat.new(1, 1, 25) #LEGS
+		Stat.new(1, 1, 1), #HEAD
+		Stat.new(1, 1, 1), #TORSO
+		Stat.new(2, 1, 1), #ARMS
+		Stat.new(1, 1, 1) #LEGS
 	]
 	
 	player.setup(player_stats)
@@ -42,7 +45,14 @@ func play_battles(count: int) -> void:
 	for i in range(count):
 		print("\n\t\tBattle #", i + 1)
 		battle_sim.simulate_battle(player, enemy)
+	
+	print("\n\nPlayer Wins: ", player_wins, ", Enemy Wins: ", enemy_wins)
 
 
 func _announce_winner(winner: Robot) -> void:
 	print("   ", winner.robot_name, " IS THE WINNER!!!")
+	
+	if winner == player:
+		player_wins += 1
+	elif winner == enemy:
+		enemy_wins += 1
