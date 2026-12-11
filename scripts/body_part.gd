@@ -48,7 +48,6 @@ func reset_ability_cooldowns() -> void:
 
 func update_hp(amount: float) -> void:
 	hp = max(min(100.0, hp + amount), 0.0)
-	
 	hp_did_update.emit(hp)
 	_update_status()
 

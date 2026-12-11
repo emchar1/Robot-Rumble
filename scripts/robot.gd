@@ -100,7 +100,7 @@ func activate_abilities(target: Robot, rng: RandomNumberGenerator) -> void:
 		if not ability or not body_part:
 			continue
 		
-		if ability.activate(body_part, self, target, rng):
+		if ability.activate(body_part, self, target, rng, false):
 			return
 
 

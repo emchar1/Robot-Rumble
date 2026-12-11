@@ -99,7 +99,7 @@ func activate(
 				_print_ability(user, target, "attacks", target_rand_part, dmg)
 		Type.CHEST_CANNON:
 			var target_rand_part := target.get_random_part(rng, true)
-			var dmg_dealt := user.deal_damage(BASE_DMG * 1.0, user_body_part)
+			var dmg_dealt := user.deal_damage(BASE_DMG * 3.0, user_body_part)
 			
 			if not target_rand_part:
 				return false
@@ -133,7 +133,7 @@ func activate(
 			
 			if not user_rand_part:
 				return false
-				
+			
 			var heal_amt := user.heal(BASE_HEAL, user_rand_part)
 			
 			if print_output:
