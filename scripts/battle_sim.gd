@@ -35,18 +35,29 @@ func simulate_battle(bot_a: Robot, bot_b: Robot) -> void:
 
 
 func simulate_turn(bot_a: Robot, bot_b: Robot) -> void:
+	var first_bot: Robot
+	var second_bot: Robot
+	
 	turn_count += 1
 	
 	if GameState.show_printout_detail:
 		print("== TURN ", turn_count, " ==")
 	
-	# Update Cooldowns
-	bot_a.update_cooldowns()
-	bot_b.update_cooldowns()
+	# Determine attack order
+	if bot_a.combined_stats.spd >= bot_b.combined_stats.spd:
+		first_bot = bot_a
+		second_bot = bot_b
+	else:
+		first_bot = bot_b
+		second_bot = bot_a
 	
-	# Issue Actions
-	bot_a.activate_abilities(bot_b, rng)
-	bot_b.activate_abilities(bot_a, rng)
+	# Update cooldowns
+	first_bot.update_cooldowns()
+	second_bot.update_cooldowns()
+	
+	# Issue actions
+	first_bot.activate_abilities(second_bot, rng)
+	second_bot.activate_abilities(first_bot, rng)
 
 
 # OUTPUT FUNCTIONS
