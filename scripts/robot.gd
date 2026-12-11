@@ -240,7 +240,10 @@ func _add_ability(is_ready: bool, ability: Ability, part: BodyPart) -> void:
 	if not is_ready:
 		return
 	
-	ready_abilities.append({"ability": ability, "body_part": part})
+	ready_abilities.append({
+		"ability": ability,
+		"body_part": part
+	})
 
 
 # OUTPUT FUNCTIONS
