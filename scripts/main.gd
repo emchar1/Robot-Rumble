@@ -6,11 +6,6 @@ extends Node3D
 @onready var enemy = $EnemyRobot
 @onready var battle_sim = $BattleSim
 
-var game_over: bool = false
-
-const TIME_PER_TURN = 0.1
-var turn_time: float = 0.0
-
 
 # FUNCTIONS
 
@@ -32,25 +27,21 @@ func _ready() -> void:
 	player.setup(player_stats)
 	enemy.setup(enemy_stats)
 	
-	player.died.connect(_make_game_over.bind(enemy))
-	enemy.died.connect(_make_game_over.bind(player))
+	player.died.connect(_announce_winner.bind(enemy))
+	enemy.died.connect(_announce_winner.bind(player))
 	
+	# Output
 	player.print_stats()
 	enemy.print_stats()
 	print()
-
-
-func _process(delta: float) -> void:
-	if game_over:
-		return
 	
-	turn_time += delta
-	
-	if turn_time >= TIME_PER_TURN:
-		turn_time = 0.0
-		battle_sim.simulate_turn(player, enemy)
+	play_battles(50)
 
 
-func _make_game_over(winner: Robot) -> void:
-	game_over = true
-	print(winner.robot_name, " IS THE WINNER!!!")
+func play_battles(count: int) -> void:
+	for i in range(count):
+		battle_sim.simulate_battle(player, enemy)
+
+
+func _announce_winner(winner: Robot) -> void:
+	print("   ", winner.robot_name, " IS THE WINNER!!!")

@@ -86,24 +86,7 @@ func activate_abilities(target: Robot, rng: RandomNumberGenerator) -> void:
 	if is_dead or target.is_dead:
 		return
 	
-	print(robot_name, " available abilities: ", ready_abilities.size())
-	for i in range(ready_abilities.size()):
-		var _ability = ready_abilities[i]["ability"] as Ability
-		var _body_part = ready_abilities[i]["body_part"] as BodyPart
-		
-		print(
-			"   ",
-			i,
-			": ",
-			_body_part.get_type_description(),
-			" -> ",
-			_ability.type_dict.description,
-			" (",
-			_ability.cooldown,
-			"/",
-			_ability.type_dict["cooldown_max"],
-			")"
-		)
+	#print_ready_abilities()
 	
 	var attempts_left := ready_abilities.size()
 	
@@ -156,6 +139,11 @@ func heal(base_heal: float, user_part: BodyPart) -> int:
 	return int(heal_amt)
 
 
+func full_restore() -> void:
+	for part in body_parts:
+		part.update_hp(100)
+
+
 # GET BODY PART FUNCTIONS
 
 func get_head() -> BodyPart:
@@ -191,7 +179,7 @@ func get_random_part(
 		candidates.append(part)
 	
 	if candidates.is_empty():
-		print("Robot.get_random_part() returned null.")
+		#print("Robot.get_random_part() returned null.")
 		return null
 	
 	return candidates[rng.randi_range(0, candidates.size() - 1)]
@@ -202,7 +190,7 @@ func get_body_part(type: BodyPart.Type) -> BodyPart:
 		if part.type == type:
 			return part
 	
-	print("Robot.get_body_part() returned null.")
+	#print("Robot.get_body_part() returned null.")
 	return null
 
 
@@ -269,21 +257,30 @@ func print_stats() -> void:
 	for part in body_parts:
 		part.print_stats()
 	
-	print("     ", robot_name, " available abilities: ", ready_abilities.size())
+	print_ready_abilities()
+
+
+func print_ready_abilities() -> void:
+	print(robot_name, " available abilities: ", ready_abilities.size())
+	
 	for i in range(ready_abilities.size()):
-		var _ability = ready_abilities[i]["ability"] as Ability
-		var _body_part = ready_abilities[i]["body_part"] as BodyPart
+		var ability = ready_abilities[i]["ability"] as Ability
+		var body_part = ready_abilities[i]["body_part"] as BodyPart
+		
+		if not ability or not body_part:
+			print("Unable to print ready abilities.")
+			return
 		
 		print(
-			"        ",
+			"   ",
 			i,
 			": ",
-			_body_part.get_type_description(),
+			body_part.get_type_description(),
 			" -> ",
-			_ability.type_dict.description,
+			ability.type_dict.description,
 			" (",
-			_ability.cooldown,
+			ability.cooldown,
 			"/",
-			_ability.type_dict["cooldown_max"],
+			ability.type_dict["cooldown_max"],
 			")"
 		)

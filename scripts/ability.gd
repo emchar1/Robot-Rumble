@@ -47,7 +47,10 @@ var type_dict: Dictionary:
 				cooldown_max = 50
 				description = "REBOOT"
 		
-		return {"cooldown_max": cooldown_max, "description": description}
+		return {
+			"cooldown_max": cooldown_max,
+			"description": description
+		}
 
 
 # FUNCTIONS
@@ -72,7 +75,8 @@ func activate(
 	user_body_part: BodyPart,
 	user: Robot,
 	target: Robot,
-	rng: RandomNumberGenerator
+	rng: RandomNumberGenerator,
+	print_output: bool = false
 ) -> bool:
 	if not is_ready:
 		return false
@@ -81,7 +85,6 @@ func activate(
 	
 	reset_cooldown()
 	
-	# TODO: - Make ROBUST!!!
 	match type:
 		Type.BASIC_ATTACK:
 			var target_rand_part := target.get_random_part(rng, true)
@@ -92,7 +95,8 @@ func activate(
 			
 			dmg = target.receive_damage(dmg_dealt, BASE_DEF, target_rand_part)
 			
-			_print_ability(user, target, "attacks", target_rand_part, dmg)
+			if print_output:
+				_print_ability(user, target, "attacks", target_rand_part, dmg)
 		Type.CHEST_CANNON:
 			var target_rand_part := target.get_random_part(rng, true)
 			var dmg_dealt := user.deal_damage(BASE_DMG * 1.0, user_body_part)
@@ -103,8 +107,9 @@ func activate(
 			dmg = target.receive_damage(dmg_dealt, BASE_DEF, target_rand_part)
 			target.reset_cooldowns()
 			
-			_print_ability(user, target, "fires Chest Cannon at",
-			target_rand_part, dmg)
+			if print_output:
+				_print_ability(user, target, "fires Chest Cannon at",
+				target_rand_part, dmg)
 		Type.MISSLE_BARRAGE:
 			var dmg_dealt := user.deal_damage(
 				float(BASE_DMG) / 4,
@@ -114,14 +119,15 @@ func activate(
 			for part in target.body_parts:
 				target.receive_damage(dmg_dealt, float(BASE_DEF) / 4, part)
 			
-			print(
-				user.robot_name,
-				" deploys Missle Barrage at ",
-				target.robot_name,
-				" for ",
-				dmg_dealt,
-				" damage to all parts!"
-			)
+			if print_output:
+				print(
+					user.robot_name,
+					" deploys Missle Barrage at ",
+					target.robot_name,
+					" for ",
+					dmg_dealt,
+					" damage to all parts!"
+				)
 		Type.HEALTH_PACK:
 			var user_rand_part := user.get_random_part(rng, true, true)
 			
@@ -130,11 +136,13 @@ func activate(
 				
 			var heal_amt := user.heal(BASE_HEAL, user_rand_part)
 			
-			_print_ability(user, user, "heals", user_rand_part, heal_amt)
+			if print_output:
+				_print_ability(user, user, "heals", user_rand_part, heal_amt)
 	
-	user.print_stats()
-	target.print_stats()
-	print()
+	if print_output:
+		user.print_stats()
+		target.print_stats()
+		print()
 	
 	return true
 
