@@ -75,8 +75,7 @@ func activate(
 	user_body_part: BodyPart,
 	user: Robot,
 	target: Robot,
-	rng: RandomNumberGenerator,
-	print_output: bool = false
+	rng: RandomNumberGenerator
 ) -> bool:
 	if not is_ready:
 		return false
@@ -95,7 +94,7 @@ func activate(
 			
 			dmg = target.receive_damage(dmg_dealt, BASE_DEF, target_rand_part)
 			
-			if print_output:
+			if GameState.show_printout_detail:
 				_print_ability(user, target, "attacks", target_rand_part, dmg)
 		Type.CHEST_CANNON:
 			var target_rand_part := target.get_random_part(rng, true)
@@ -107,7 +106,7 @@ func activate(
 			dmg = target.receive_damage(dmg_dealt, BASE_DEF, target_rand_part)
 			target.reset_cooldowns()
 			
-			if print_output:
+			if GameState.show_printout_detail:
 				_print_ability(user, target, "fires Chest Cannon at",
 				target_rand_part, dmg)
 		Type.MISSLE_BARRAGE:
@@ -119,7 +118,7 @@ func activate(
 			for part in target.body_parts:
 				target.receive_damage(dmg_dealt, float(BASE_DEF) / 4, part)
 			
-			if print_output:
+			if GameState.show_printout_detail:
 				print(
 					user.robot_name,
 					" deploys Missle Barrage at ",
@@ -136,10 +135,10 @@ func activate(
 			
 			var heal_amt := user.heal(BASE_HEAL, user_rand_part)
 			
-			if print_output:
+			if GameState.show_printout_detail:
 				_print_ability(user, user, "heals", user_rand_part, heal_amt)
 	
-	if print_output:
+	if GameState.show_printout_detail:
 		user.print_stats()
 		target.print_stats()
 		print()

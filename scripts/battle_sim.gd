@@ -14,7 +14,8 @@ func _ready() -> void:
 	rng = RandomNumberGenerator.new()
 	rng.seed = seed_num
 	
-	#print_seed(5)
+	if GameState.show_printout_detail:
+		print_seed(5)
 
 
 func simulate_battle(bot_a: Robot, bot_b: Robot) -> void:
@@ -25,7 +26,9 @@ func simulate_battle(bot_a: Robot, bot_b: Robot) -> void:
 	bot_b.full_restore()
 	
 	print("*** SIMULATING BATTLE: ", bot_a.name, " VS. ", bot_b.name, " ***")
-	print("   seed #: ", rng.seed)
+	
+	if GameState.show_printout_detail:
+		print("   seed #: ", rng.seed)
 	
 	while not bot_a.is_dead and not bot_b.is_dead:
 		simulate_turn(bot_a, bot_b)
@@ -34,7 +37,8 @@ func simulate_battle(bot_a: Robot, bot_b: Robot) -> void:
 func simulate_turn(bot_a: Robot, bot_b: Robot) -> void:
 	turn_count += 1
 	
-	#print("== TURN ", turn_count, " ==")
+	if GameState.show_printout_detail:
+		print("== TURN ", turn_count, " ==")
 	
 	# Update Cooldowns
 	bot_a.update_cooldowns()

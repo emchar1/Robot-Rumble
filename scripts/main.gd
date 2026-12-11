@@ -40,6 +40,7 @@ func _ready() -> void:
 
 func play_battles(count: int) -> void:
 	for i in range(count):
+		print("\n\t\tBattle #", i + 1)
 		battle_sim.simulate_battle(player, enemy)
 
 

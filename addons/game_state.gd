@@ -3,6 +3,7 @@ extends Node
 # PROPERTIES
 
 var screen_size: Vector2
+var show_printout_detail: bool = false
 
 
 # FUNCTIONS

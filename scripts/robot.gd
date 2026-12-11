@@ -86,7 +86,8 @@ func activate_abilities(target: Robot, rng: RandomNumberGenerator) -> void:
 	if is_dead or target.is_dead:
 		return
 	
-	#print_ready_abilities()
+	if GameState.show_printout_detail:
+		print_ready_abilities()
 	
 	var attempts_left := ready_abilities.size()
 	
@@ -100,7 +101,7 @@ func activate_abilities(target: Robot, rng: RandomNumberGenerator) -> void:
 		if not ability or not body_part:
 			continue
 		
-		if ability.activate(body_part, self, target, rng, false):
+		if ability.activate(body_part, self, target, rng):
 			return
 
 
@@ -108,9 +109,6 @@ func activate_abilities(target: Robot, rng: RandomNumberGenerator) -> void:
 
 func deal_damage(base_dmg: float, user_part: BodyPart) -> int:
 	var dmg_dealt := base_dmg * get_total_pwr(user_part.type)
-	
-	#print("   ...dealing damage - base_dmg: ", base_dmg, ", dmg_dealt: ",
-	#dmg_dealt, ", user_part: ", user_part.get_type_description())
 	
 	return int(dmg_dealt)
 
@@ -121,10 +119,6 @@ func receive_damage(dmg: float, base_def: float, target_part: BodyPart) -> int:
 	
 	target_part.update_hp(-dmg_dealt)
 	
-	#print("   ...receiving damage - dmg: ", dmg, ", base_def: ",
-	#base_def, ", target_part: ", target_part.get_type_description(), 
-	#", dmg_rcvd: ", dmg_rcvd, ", dmg_dealt: ", dmg_dealt)
-	
 	return dmg_dealt
 
 
@@ -132,9 +126,6 @@ func heal(base_heal: float, user_part: BodyPart) -> int:
 	var heal_amt := base_heal * get_total_pwr(user_part.type)
 	
 	user_part.update_hp(heal_amt)
-	
-	#print("   ...healing - base_heal: ", base_heal, ", heal_amt: ", heal_amt,
-	#", user_part: ", user_part.get_type_description())
 	
 	return int(heal_amt)
 
@@ -179,7 +170,9 @@ func get_random_part(
 		candidates.append(part)
 	
 	if candidates.is_empty():
-		#print("Robot.get_random_part() returned null.")
+		if GameState.show_printout_detail:
+			print("Robot.get_random_part() returned null.")
+		
 		return null
 	
 	return candidates[rng.randi_range(0, candidates.size() - 1)]
@@ -189,8 +182,10 @@ func get_body_part(type: BodyPart.Type) -> BodyPart:
 	for part in body_parts:
 		if part.type == type:
 			return part
+
+	if GameState.show_printout_detail:
+		print("Robot.get_body_part() returned null.")
 	
-	#print("Robot.get_body_part() returned null.")
 	return null
 
 
