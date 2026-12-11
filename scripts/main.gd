@@ -23,7 +23,7 @@ func _ready() -> void:
 	var enemy_stats: Array[Stat] = [
 		Stat.new(1, 1, 1), #HEAD
 		Stat.new(1, 1, 1), #TORSO
-		Stat.new(2, 1, 1), #ARMS
+		Stat.new(1, 1, 1), #ARMS
 		Stat.new(1, 1, 1) #LEGS
 	]
 	
@@ -38,15 +38,14 @@ func _ready() -> void:
 	enemy.print_stats()
 	print()
 	
-	play_battles(50)
+	play_battles(500)
 
 
 func play_battles(count: int) -> void:
 	for i in range(count):
 		print("\n\t\tBattle #", i + 1)
 		battle_sim.simulate_battle(player, enemy)
-	
-	print("\n\nPlayer Wins: ", player_wins, ", Enemy Wins: ", enemy_wins)
+		print("\t\tPlayer Wins: ", player_wins, ", Enemy Wins: ", enemy_wins)
 
 
 func _announce_winner(winner: Robot) -> void:
